@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Raw high-resolution original photos (~500MB) stay local.
+# Optimized responsive WebP assets live in public/photos/ and ARE committed.
+photo/
+
+# Local Impeccable runtime files (keep PRODUCT.md, DESIGN.md, .impeccable/surfaces/, .impeccable/design.json committed)
+.impeccable/config.local.json
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/
+.impeccable/reference/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

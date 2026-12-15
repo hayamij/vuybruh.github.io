@@ -1,0 +1,78 @@
+:root {
+  /* Palette — Deep Forest Shadow & Smoked Walnut (dark woodland surfaces) */
+  --color-forest-deep: #141e17;
+  --color-forest-canopy: #1c2a20;
+  --color-forest-pine: #2a4332;
+  --color-wood-walnut: #271d16;
+  --color-wood-bark: #453123;
+  --color-wood-cedar: #7a5236;
+  --color-amber-sun: #cf9a5a;
+  --color-sage-mist: #a9baa8;
+  --color-linen-bright: #f4ede2;
+  --color-linen-soft: #ded4c4;
+
+  /* Palette — Sunlit Linen & Warm Timber (light gallery surfaces) */
+  --color-paper-warm: #f4ede2;
+  --color-paper-tinted: #eae0d0;
+  --color-paper-frame: #e2d6c3;
+  --color-ink-espresso: #231913;
+  --color-ink-moss: #364538;
+  --color-ink-bark: #5c4331;
+  --color-pine-action: #294432;
+  --color-pine-action-hover: #1e3325;
+
+  /* Semantic Borders */
+  --border-dark: rgba(244, 237, 226, 0.14);
+  --border-dark-strong: rgba(207, 154, 90, 0.34);
+  --border-light: rgba(69, 49, 35, 0.16);
+  --border-light-strong: rgba(41, 68, 50, 0.38);
+
+  /* Typography */
+  --font-display: 'Spectral', Georgia, 'Times New Roman', serif;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.375rem, 1.8vw, 1.75rem);
+  --text-2xl: clamp(1.85rem, 3.2vw, 2.85rem);
+  --text-display: clamp(2.65rem, 5.4vw, 5.25rem);
+
+  /* Spacing Rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+  --space-10: 9rem;
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* Elevation & Depth (soft offset shadows grounded in walnut/forest shadow) */
+  --shadow-plate-dark: 0 24px 56px rgba(9, 14, 10, 0.48), 0 4px 14px rgba(9, 14, 10, 0.28);
+  --shadow-plate-light: 0 14px 36px rgba(35, 25, 19, 0.11), 0 2px 8px rgba(35, 25, 19, 0.06);
+  --shadow-overlay: 0 28px 72px rgba(10, 14, 11, 0.62);
+
+  /* Motion */
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-calm: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 760ms;
+
+  /* Layout */
+  --container-max: 1380px;
+  --gutter: clamp(1.25rem, 3.6vw, 3.25rem);
+  --header-h: 4.25rem;
+}

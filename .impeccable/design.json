@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T09:20:00Z",
+  "title": "Design System: Vuyfoto Photography Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "forest-deep": {
+        "role": "neutral",
+        "displayName": "Forest Deep",
+        "canonical": "#141e17",
+        "tonalRamp": ["#0a0f0b", "#141e17", "#1c2a20", "#2a4332", "#42614b", "#6c8a74", "#a9baa8", "#e2eae2"]
+      },
+      "wood-walnut": {
+        "role": "neutral",
+        "displayName": "Wood Walnut",
+        "canonical": "#271d16",
+        "tonalRamp": ["#150f0b", "#271d16", "#3d2c21", "#5c4331", "#7a5236", "#a47755", "#ccb096", "#ede2d6"]
+      },
+      "amber-sun": {
+        "role": "primary",
+        "displayName": "Amber Sun",
+        "canonical": "#cf9a5a",
+        "tonalRamp": ["#3b270f", "#5e3e19", "#875c28", "#b07c3d", "#cf9a5a", "#deb47d", "#ecd1aa", "#f8ecd9"]
+      },
+      "pine-action": {
+        "role": "primary",
+        "displayName": "Pine Action",
+        "canonical": "#294432",
+        "tonalRamp": ["#0f1c13", "#1e3325", "#294432", "#3b6047", "#548062", "#7ca388", "#b2cab9", "#e5efe8"]
+      },
+      "paper-warm": {
+        "role": "neutral",
+        "displayName": "Paper Warm",
+        "canonical": "#f4ede2",
+        "tonalRamp": ["#231913", "#45362c", "#6f5b4d", "#9a8576", "#c4b2a1", "#e2d6c3", "#eae0d0", "#f4ede2"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Serif (Spectral)", "purpose": "Hero title, italic tagline, and section headlines." },
+      "body": { "displayName": "Body Sans (Be Vietnam Pro)", "purpose": "Vietnamese editorial prose, notes, and interactive controls." },
+      "label": { "displayName": "EXIF Mono (JetBrains Mono)", "purpose": "Tabular frame counters, dates, and Sony α7C II metadata." }
+    },
+    "shadows": [
+      { "name": "plate-dark", "value": "0 24px 56px rgba(9, 14, 10, 0.48), 0 4px 14px rgba(9, 14, 10, 0.28)", "purpose": "Grounds featured plates on dark woodland surfaces." },
+      { "name": "plate-light", "value": "0 14px 36px rgba(35, 25, 19, 0.11), 0 2px 8px rgba(35, 25, 19, 0.06)", "purpose": "Lifts archive photographs softly off sunlit linen." },
+      { "name": "overlay", "value": "0 28px 72px rgba(10, 14, 11, 0.62)", "purpose": "Isolates full-resolution lightbox photography." }
+    ],
+    "motion": [
+      { "name": "ease-expo-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Signature scroll-linked reveals and image scale easing." },
+      { "name": "ease-calm", "value": "cubic-bezier(0.25, 0.8, 0.25, 1)", "purpose": "Gentle surface, border, and hover color transitions." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "560px" },
+      { "name": "tablet", "value": "960px" },
+      { "name": "desktop", "value": "1380px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Amber Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary hero call to action on deep forest ground.",
+      "html": "<button class=\"ds-btn-primary\">Xem khung hình nổi bật</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.85rem 1.55rem; border-radius: 999px; border: 1px solid rgba(207, 154, 90, 0.55); background: #cf9a5a; color: #141e17; font: 500 0.875rem/1.2 'Be Vietnam Pro', sans-serif; cursor: pointer; transition: background 180ms ease, transform 180ms ease; } .ds-btn-primary:hover { background: #d9a76a; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid #cf9a5a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Pine Action Button",
+      "kind": "button",
+      "refersTo": "button-pine",
+      "description": "Primary booking/social button on sunlit warm linen ground.",
+      "html": "<button class=\"ds-btn-pine\">Nhắn qua Instagram (@vuy_bruh)</button>",
+      "css": ".ds-btn-pine { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.55rem; border-radius: 999px; border: 1px solid #294432; background: #294432; color: #f4ede2; font: 500 0.875rem/1.2 'Be Vietnam Pro', sans-serif; cursor: pointer; transition: background 180ms ease, transform 180ms ease; } .ds-btn-pine:hover { background: #1e3325; transform: translateY(-1px); } .ds-btn-pine:focus-visible { outline: 2px solid #cf9a5a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Concept Filter Pill",
+      "kind": "chip",
+      "refersTo": "filter-pill",
+      "description": "Interactive archive concept filter pill with tabular frame count.",
+      "html": "<div class=\"ds-pills\"><button class=\"ds-pill ds-pill-active\">Tất cả <span>73</span></button><button class=\"ds-pill\">Nắng Xuyên Tán Lá <span>15</span></button></div>",
+      "css": ".ds-pills { display: flex; gap: 0.5rem; background: #f4ede2; padding: 0.75rem; } .ds-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.52rem 1rem; border-radius: 999px; border: 1px solid rgba(69, 49, 35, 0.16); background: #eae0d0; color: #231913; font: 400 0.75rem/1 'Be Vietnam Pro', sans-serif; cursor: pointer; } .ds-pill:hover { border-color: #294432; background: #e2d6c3; } .ds-pill-active { background: #294432; border-color: #294432; color: #f4ede2; font-weight: 500; }"
+    },
+    {
+      "name": "Adaptive Woodland Header",
+      "kind": "nav",
+      "description": "Fixed top navigation adapting between forest-deep and sunlit linen grounds.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-brand\">Vuyfoto</span><div class=\"ds-links\"><span>Nổi bật</span><span>Bộ sưu tập</span><span>Ghi chú</span><span class=\"ds-handle\">@vuy_bruh</span></div></nav>",
+      "css": ".ds-nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: #141e17; color: #f4ede2; border-bottom: 1px solid rgba(244, 237, 226, 0.14); } .ds-brand { font: 400 1.35rem/1 'Spectral', Georgia, serif; } .ds-links { display: flex; align-items: center; gap: 1.25rem; font: 400 0.875rem/1 'Be Vietnam Pro', sans-serif; } .ds-handle { padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid rgba(207, 154, 90, 0.34); font: 400 0.75rem/1 'JetBrains Mono', monospace; }"
+    },
+    {
+      "name": "EXIF Plate Caption",
+      "kind": "custom",
+      "description": "Gallery plate metadata strip pairing italic Spectral titles with tabular EXIF data.",
+      "html": "<div class=\"ds-caption\"><span class=\"ds-cap-title\">Overpass Sunset</span><span class=\"ds-cap-exif\">Sony α7C II · 13.12.2026</span></div>",
+      "css": ".ds-caption { display: flex; justify-content: space-between; align-items: baseline; padding: 0.75rem 1rem; background: #271d16; border: 1px solid rgba(244, 237, 226, 0.14); border-radius: 6px; } .ds-cap-title { font: italic 300 1rem/1.2 'Spectral', Georgia, serif; color: #f4ede2; } .ds-cap-exif { font: 400 0.75rem/1 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; color: #a9baa8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Woodland Conservatory & Cedar Viewing Gallery",
+    "overview": "Vuyfoto's visual world is built like an unhurried afternoon walk through a shaded timber-and-glass woodland gallery: visitors enter inside deep mossy pine shadows and smoked walnut framing where Nguyễn Hồng Thúy Vy's sunlit photographs glow at full presence, then step out onto a warm unbleached linen gallery floor to browse all eight concept shoots without glare or clutter.\n\nEvery structural decision serves the photographs first. Rather than shipping a stark white stock grid or a cold pitch-black neon portfolio, the palette commits at full section scale across a continuous gradient of forest green, warm walnut wood, dappled amber sunlight, and sun-washed linen—directly echoing the halation, foliage, and cozy indoor light inside Vy's Sony α7C II frames.",
+    "keyCharacteristics": [
+      "Full-bleed color commitment transitioning from deep pine (#141e17) and smoked walnut (#271d16) to warm unbleached linen (#f4ede2) and cedar-tinted paper (#eae0d0).",
+      "Delicate, low-contrast serif display typography (Spectral light & italic) paired with warm Vietnamese-native sans body (Be Vietnam Pro) and tabular monospace (JetBrains Mono) strictly for dates, frame indices, and real EXIF data.",
+      "Orchestrated scroll-position motion: layered hero parallax, sticky horizontal featured filmstrip rail, opposing-column story parallax, and hairline reading progress—all honoring prefers-reduced-motion: reduce.",
+      "True-ratio photographic presentation across portrait (2:3), landscape (3:2), and widescreen cinema (2.08:1) plates with zero arbitrary head cropping."
+    ],
+    "rules": [
+      {
+        "name": "The Tinted-Shadow Rule",
+        "body": "Never place pure #000000, pure #ffffff, or un-tinted neutral grays on any surface. Every neutral is tinted toward pine green or walnut brown so photographs sit inside cohesive woodland warmth.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet-Frame Rule",
+        "body": "Never place uppercase eyebrow/kicker labels or decorative section numbers (01 / 02 / 03) above headings. Let the heading and photograph carry the chapter directly.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do preserve every photograph's natural aspect ratio (thumbWidth / thumbHeight) and optimize source JPEGs via npm run photos into responsive WebP before committing.",
+      "Do keep text contrast at or above 4.5:1 for body copy and 3:1 for display text across both forest-dark (#141e17) and warm-linen (#f4ede2) grounds.",
+      "Do guard all scroll-driven transforms and reveals behind prefers-reduced-motion: reduce so motion-sensitive visitors receive an immediately visible, static layout.",
+      "Do author all UI icons as crisp inline SVGs (stroke-width: 1.5–1.6) matching the minimal timber aesthetic."
+    ],
+    "donts": [
+      "Don't add eyebrow/kicker labels or numbered prefixes (01, 02, 03) above section headings.",
+      "Don't introduce cold neutral grays, pure #000/#fff, neon accents, or gradient text anywhere in the interface.",
+      "Don't commit raw multi-megabyte originals from photo/ into Git; keep raw originals local and ship only optimized WebP derivatives in public/photos/.",
+      "Don't invent pricing tables, client testimonials, or contact details not confirmed by Nguyễn Hồng Thúy Vy."
+    ]
+  }
+}

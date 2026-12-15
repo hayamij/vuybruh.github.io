@@ -1,0 +1,218 @@
+---
+import { withBase } from '../utils/paths';
+---
+
+<dialog id="vuyfoto-lightbox" class="lightbox" aria-label="Trình xem ảnh toàn màn hình">
+  <div class="lb-shell">
+    <div class="lb-topbar">
+      <div class="lb-heading">
+        <span class="lb-concept" data-lb-concept></span>
+        <span class="lb-title" data-lb-title></span>
+      </div>
+
+      <div class="lb-controls">
+        <span class="lb-counter tabular" data-lb-counter>01 / 73</span>
+        <button type="button" class="lb-icon-btn" data-lb-close aria-label="Đóng ảnh (Escape)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="lb-stage">
+      <button type="button" class="lb-nav lb-prev" data-lb-prev aria-label="Ảnh trước (Mũi tên trái)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="lb-image-wrap">
+        <img
+          src={withBase('photos/thumb/dsc00235-edited.webp')}
+          alt="Khung hình Vuyfoto"
+          loading="lazy"
+          decoding="async"
+          data-lb-img
+        />
+      </div>
+
+      <button type="button" class="lb-nav lb-next" data-lb-next aria-label="Ảnh tiếp theo (Mũi tên phải)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="lb-footer">
+      <span class="lb-exif tabular" data-lb-exif></span>
+      <span class="lb-hint">Phím ← / → để chuyển ảnh · Esc để đóng</span>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .lightbox {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--color-linen-bright);
+    max-width: 100vw;
+    max-height: 100svh;
+    width: 100vw;
+    height: 100svh;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(15, 22, 17, 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  .lb-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(0.85rem, 2.2vw, 1.75rem);
+    gap: var(--space-3);
+  }
+
+  .lb-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-shrink: 0;
+  }
+
+  .lb-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .lb-concept {
+    font-size: var(--text-xs);
+    color: var(--color-sage-mist);
+  }
+
+  .lb-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--color-linen-bright);
+  }
+
+  .lb-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .lb-counter {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-amber-sun);
+  }
+
+  .lb-icon-btn,
+  .lb-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-dark-strong);
+    background-color: rgba(39, 29, 22, 0.72);
+    color: var(--color-linen-bright);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-calm),
+      border-color var(--dur-fast) var(--ease-calm);
+  }
+
+  .lb-icon-btn:hover,
+  .lb-nav:hover {
+    background-color: var(--color-wood-bark);
+    border-color: var(--color-amber-sun);
+  }
+
+  .lb-stage {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .lb-image-wrap {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .lb-image-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-overlay);
+    border: 1px solid rgba(244, 237, 226, 0.14);
+    transition: opacity var(--dur-fast) var(--ease-calm);
+  }
+
+  .lb-image-wrap img.is-loading {
+    opacity: 0.72;
+  }
+
+  .lb-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-dark);
+    font-size: var(--text-xs);
+    color: var(--color-sage-mist);
+    flex-shrink: 0;
+  }
+
+  .lb-exif {
+    font-family: var(--font-mono);
+    color: var(--color-linen-soft);
+  }
+
+  .lb-hint {
+    opacity: 0.72;
+  }
+
+  @media (max-width: 700px) {
+    .lb-stage {
+      grid-template-columns: 1fr;
+      position: relative;
+    }
+
+    .lb-nav {
+      position: absolute;
+      bottom: 0.75rem;
+      z-index: 5;
+    }
+
+    .lb-prev {
+      left: 0.5rem;
+    }
+
+    .lb-next {
+      right: 0.5rem;
+    }
+
+    .lb-hint {
+      display: none;
+    }
+  }
+</style>

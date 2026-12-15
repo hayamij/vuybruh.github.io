@@ -1,0 +1,156 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section id="notes" class="notes-section" aria-label="Thông tin nhiếp ảnh gia và ghi chú chụp ảnh">
+  <div class="container notes-grid">
+    <div class="notes-intro" data-reveal>
+      <h2 class="notes-heading">
+        <span class="notes-en">{SITE.about.headingEn}</span>
+        <span class="notes-vi">{SITE.about.headingVi}</span>
+      </h2>
+
+      <p class="notes-lead">{SITE.about.intro}</p>
+
+      <div class="notes-actions">
+        <a
+          class="btn-pine"
+          href={SITE.socials[0].url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+          </svg>
+          <span>{SITE.socials[0].cta} ({SITE.socials[0].handle})</span>
+        </a>
+
+        <a
+          class="btn-outline-light"
+          href={SITE.socials[1].url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M16.5 11.8c-.2-2.7-1.9-4.3-4.6-4.3-2.9 0-4.9 1.9-4.9 4.7 0 2.7 1.8 4.4 4.4 4.4 1.8 0 3.3-.8 4.2-2.2"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M15.8 11.4c-.1 2.2.8 3.6 2.3 3.6 1.5 0 2.9-1.5 2.9-4 0-4.7-3.6-8-9-8-5.4 0-9 3.6-9 9s3.6 9 9.2 9c2.7 0 5-.8 6.8-2.3"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>{SITE.socials[1].cta} ({SITE.socials[1].handle})</span>
+        </a>
+      </div>
+    </div>
+
+    <dl class="notes-list" data-reveal>
+      {SITE.about.notes.map((note) => (
+        <div class="note-row">
+          <dt>{note.label}</dt>
+          <dd>{note.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .notes-section {
+    background-color: var(--color-paper-tinted);
+    color: var(--color-ink-espresso);
+    border-top: 1px solid var(--border-light);
+    padding-block: clamp(5rem, 8.5vw, 7.5rem);
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+
+  .notes-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .notes-en {
+    font-size: var(--text-2xl);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--color-wood-cedar);
+  }
+
+  .notes-vi {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--color-ink-espresso);
+  }
+
+  .notes-lead {
+    margin-top: var(--space-5);
+    font-size: var(--text-base);
+    line-height: 1.78;
+    color: var(--color-ink-moss);
+  }
+
+  .notes-actions {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .notes-list {
+    margin: 0;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .note-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.34fr) minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .note-row dt {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 400;
+    color: var(--color-pine-action);
+  }
+
+  .note-row dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.75;
+    color: var(--color-ink-espresso);
+  }
+
+  @media (max-width: 920px) {
+    .notes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .note-row {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+</style>

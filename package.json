@@ -1,0 +1,25 @@
+{
+  "name": "vuyfoto-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Nguyễn Hồng Thúy Vy (Vuyfoto) — Photography Portfolio",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "photos": "node scripts/optimize-photos.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@fontsource/spectral": "^5.2.5",
+    "astro": "^5.5.0"
+  },
+  "devDependencies": {
+    "exifr": "^7.1.3",
+    "sharp": "^0.34.1",
+    "typescript": "^5.8.2"
+  }
+}

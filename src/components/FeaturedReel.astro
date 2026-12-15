@@ -1,0 +1,338 @@
+---
+import { CONCEPTS, FEATURED_REEL } from '../data/concepts';
+import type { PhotoItem } from '../data/photos.generated';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  photosById: Map<string, PhotoItem>;
+}
+
+const { photosById } = Astro.props;
+const conceptMap = new Map(CONCEPTS.map((c) => [c.slug, c]));
+
+const reelItems = FEATURED_REEL.map((entry, idx) => {
+  const photo = photosById.get(entry.id);
+  if (!photo) return null;
+  const concept = conceptMap.get(photo.concept);
+  return {
+    ...entry,
+    indexLabel: String(idx + 1).padStart(2, '0'),
+    photo,
+    conceptEn: concept?.titleEn ?? '',
+    conceptVi: concept?.titleVi ?? '',
+  };
+}).filter((item): item is NonNullable<typeof item> => item !== null);
+
+const rowOne = reelItems.slice(0, 6);
+const rowTwo = reelItems.slice(6, 12);
+---
+
+<section id="featured" class="reel-section" data-reel-section aria-label="Khung hình nổi bật chuyển động theo thanh cuộn">
+  <div class="container reel-header">
+    <div class="reel-title-group">
+      <h2 class="reel-heading">Khung hình nổi bật</h2>
+      <p class="reel-sub">
+        Hai dải ảnh lướt ngược chiều theo vị trí thanh cuộn — chọn lọc từ nắng tán cây, phòng gỗ ấm đến ánh flash chạng vạng. Nhấn vào bất kỳ khung hình nào để xem kích thước lớn.
+      </p>
+    </div>
+
+    <div class="reel-telemetry">
+      <span class="reel-counter tabular" data-reel-counter>12 khung hình tiêu biểu</span>
+      <div class="reel-meter" aria-hidden="true">
+        <div class="reel-meter-fill" data-reel-progress></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reel-ribbons">
+    <div class="reel-row-wrap">
+      <div class="reel-row" data-reel-row="left">
+        {rowOne.map((item) => (
+          <article class={`reel-card is-${item.photo.orientation}`} data-reel-card>
+            <button
+              type="button"
+              class="reel-frame"
+              data-open-photo
+              data-photo-id={item.photo.id}
+              data-photo-group="featured"
+              aria-label={`Mở ảnh lớn: ${item.titleVi} (${item.conceptVi})`}
+            >
+              <img
+                src={withBase(item.photo.thumbSrc)}
+                width={item.photo.thumbWidth}
+                height={item.photo.thumbHeight}
+                alt={`${item.titleVi} — ${item.conceptVi}`}
+                loading="eager"
+                decoding="sync"
+              />
+            </button>
+
+            <div class="reel-meta">
+              <div class="reel-meta-top">
+                <span class="reel-num tabular">{item.indexLabel}</span>
+                <h3 class="reel-card-title">{item.titleEn}</h3>
+              </div>
+              <div class="reel-meta-bottom">
+                <span class="reel-card-vi">{item.titleVi}</span>
+                <span class="reel-card-concept">{item.conceptVi}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="reel-row-wrap">
+      <div class="reel-row reel-row-reverse" data-reel-row="right">
+        {rowTwo.map((item) => (
+          <article class={`reel-card is-${item.photo.orientation}`} data-reel-card>
+            <button
+              type="button"
+              class="reel-frame"
+              data-open-photo
+              data-photo-id={item.photo.id}
+              data-photo-group="featured"
+              aria-label={`Mở ảnh lớn: ${item.titleVi} (${item.conceptVi})`}
+            >
+              <img
+                src={withBase(item.photo.thumbSrc)}
+                width={item.photo.thumbWidth}
+                height={item.photo.thumbHeight}
+                alt={`${item.titleVi} — ${item.conceptVi}`}
+                loading="eager"
+                decoding="sync"
+              />
+            </button>
+
+            <div class="reel-meta">
+              <div class="reel-meta-top">
+                <span class="reel-num tabular">{item.indexLabel}</span>
+                <h3 class="reel-card-title">{item.titleEn}</h3>
+              </div>
+              <div class="reel-meta-bottom">
+                <span class="reel-card-vi">{item.titleVi}</span>
+                <span class="reel-card-concept">{item.conceptVi}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reel-section {
+    position: relative;
+    padding-top: clamp(4.5rem, 8vw, 7rem);
+    padding-bottom: clamp(4.5rem, 8vw, 7rem);
+    background: linear-gradient(180deg, #231b15 0%, #271d16 48%, #1a261d 100%);
+    border-top: 1px solid var(--border-dark);
+    border-bottom: 1px solid var(--border-dark);
+    overflow: hidden;
+  }
+
+  .reel-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .reel-heading {
+    font-size: var(--text-2xl);
+    line-height: 1.08;
+    color: var(--color-linen-bright);
+  }
+
+  .reel-sub {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-linen-soft);
+    font-weight: 300;
+    max-width: 58ch;
+  }
+
+  .reel-telemetry {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-shrink: 0;
+  }
+
+  .reel-counter {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-amber-sun);
+    letter-spacing: 0.04em;
+  }
+
+  .reel-meter {
+    width: 112px;
+    height: 2px;
+    background: rgba(244, 237, 226, 0.16);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+
+  .reel-meter-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--color-amber-sun);
+    transform-origin: left center;
+    transform: scaleX(0.18);
+    will-change: transform;
+  }
+
+  .reel-ribbons {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2rem, 3.8vw, 3.25rem);
+  }
+
+  .reel-row-wrap {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .reel-row-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reel-row {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(1.1rem, 2.2vw, 2rem);
+    padding-inline: var(--gutter);
+    width: max-content;
+    will-change: transform;
+  }
+
+  .reel-card {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .reel-card.is-landscape {
+    width: clamp(290px, 31vw, 430px);
+  }
+
+  .reel-card.is-portrait {
+    width: clamp(210px, 20vw, 275px);
+  }
+
+  .reel-card.is-cinema {
+    width: clamp(330px, 38vw, 520px);
+  }
+
+  .reel-frame {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid rgba(244, 237, 226, 0.14);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--color-forest-deep);
+    box-shadow: var(--shadow-plate-dark);
+    cursor: zoom-in;
+    transition: border-color var(--dur-fast) var(--ease-calm);
+  }
+
+  .reel-frame:hover {
+    border-color: var(--color-amber-sun);
+  }
+
+  .reel-frame img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-expo-out);
+  }
+
+  .reel-frame:hover img {
+    transform: scale(1.035);
+  }
+
+  .reel-card.is-landscape .reel-frame img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .reel-card.is-portrait .reel-frame img {
+    aspect-ratio: 2 / 3;
+  }
+
+  .reel-card.is-cinema .reel-frame img {
+    aspect-ratio: 2.08 / 1;
+  }
+
+  .reel-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding-inline: 0.1rem;
+  }
+
+  .reel-meta-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .reel-num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-amber-sun);
+  }
+
+  .reel-card-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--color-linen-bright);
+  }
+
+  .reel-meta-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-size: var(--text-xs);
+    color: var(--color-sage-mist);
+  }
+
+  .reel-card-concept {
+    opacity: 0.85;
+  }
+
+  @media (max-width: 900px) {
+    .reel-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .reel-row-wrap {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .reel-card {
+      scroll-snap-align: start;
+    }
+
+    .reel-card.is-landscape,
+    .reel-card.is-cinema {
+      width: 78vw;
+    }
+
+    .reel-card.is-portrait {
+      width: 58vw;
+    }
+  }
+</style>

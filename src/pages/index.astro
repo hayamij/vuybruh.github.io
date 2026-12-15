@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import HeroShowcase from '../components/HeroShowcase.astro';
+import FeaturedReel from '../components/FeaturedReel.astro';
+import PhilosophyBand from '../components/PhilosophyBand.astro';
+import GalleryArchive from '../components/GalleryArchive.astro';
+import AboutNotes from '../components/AboutNotes.astro';
+import Lightbox from '../components/Lightbox.astro';
+import Footer from '../components/Footer.astro';
+
+import { CONCEPTS, FEATURED_REEL, HERO_FRAMES } from '../data/concepts';
+import { PHOTOS } from '../data/photos.generated';
+import { withBase } from '../utils/paths';
+
+const photosById = new Map(PHOTOS.map((p) => [p.id, p]));
+const conceptMap = new Map(CONCEPTS.map((c) => [c.slug, c]));
+
+const customTitles = new Map<string, string>();
+customTitles.set(HERO_FRAMES.primary.id, HERO_FRAMES.primary.titleVi);
+customTitles.set(HERO_FRAMES.upperAccent.id, HERO_FRAMES.upperAccent.titleVi);
+customTitles.set(HERO_FRAMES.lowerAccent.id, HERO_FRAMES.lowerAccent.titleVi);
+for (const item of FEATURED_REEL) {
+  customTitles.set(item.id, item.titleVi);
+}
+
+const conceptOrder = new Map(CONCEPTS.map((c, idx) => [c.slug, idx]));
+const orderedCatalog = [...PHOTOS]
+  .sort((a, b) => {
+    const ca = conceptOrder.get(a.concept) ?? 99;
+    const cb = conceptOrder.get(b.concept) ?? 99;
+    if (ca !== cb) return ca - cb;
+    return a.sourceName.localeCompare(b.sourceName);
+  })
+  .map((p) => {
+    const c = conceptMap.get(p.concept);
+    return {
+      id: p.id,
+      fullSrc: withBase(p.fullSrc),
+      thumbSrc: withBase(p.thumbSrc),
+      title: customTitles.get(p.id) ?? c?.titleVi ?? 'Vuyfoto',
+      conceptEn: c?.titleEn ?? '',
+      conceptVi: c?.titleVi ?? '',
+      displayDate: p.displayDate,
+      camera: p.camera,
+      lens: p.lens,
+      focalLength: p.focalLength,
+      aperture: p.aperture,
+      shutter: p.shutter,
+      iso: p.iso,
+      width: p.width,
+      height: p.height,
+    };
+  });
+---
+
+<BaseLayout>
+  <Header />
+
+  <main>
+    <HeroShowcase
+      photosById={photosById}
+      totalPhotos={PHOTOS.length}
+      totalConcepts={CONCEPTS.length}
+    />
+
+    <FeaturedReel photosById={photosById} />
+
+    <PhilosophyBand photosById={photosById} />
+
+    <GalleryArchive photos={PHOTOS} />
+
+    <AboutNotes />
+  </main>
+
+  <Footer />
+
+  <Lightbox />
+
+  <script
+    id="vuyfoto-catalog-data"
+    type="application/json"
+    set:html={JSON.stringify(orderedCatalog)}
+  />
+</BaseLayout>
